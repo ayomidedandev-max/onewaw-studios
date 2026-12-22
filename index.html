@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;display:grid;place-items:center;text-align:center;overflow:hidden}
 .hero .shade{position:absolute;inset:0;background:rgb(10 10 10/.38)}
 .nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut);font-size:13px}
-.nav a{padding:12px 0}.nav b{font-weight:500}.nav div{display:flex;gap:28px}
+.nav a{padding:12px 0}.logo{display:block;width:clamp(104px,9vw,128px);height:auto}.nav div{display:flex;gap:28px}
 .mid-stage{position:relative;z-index:1;padding:0 var(--gut);display:grid;justify-items:center;gap:16px}
 .mid-stage h1{max-width:18ch}
 @media(min-width:700px){.mid-stage h1{max-width:none}}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 <header class="hero">
   <div class="pic" id="heroPic"></div><div class="shade"></div>
-  <nav class="nav" aria-label="Main"><a href="#top"><b>ONEWAW</b></a><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+  <nav class="nav" aria-label="Main"><a href="#top"><img class="logo" src="logo.svg" width="512" height="142" alt="Onewaw Studios"></a><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
   <div class="mid-stage">
     <h1 class="big" id="headline">We tell stories through film.</h1>
     <button class="play" id="showreel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound</button>
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 .studio{padding:var(--gap) var(--gut);text-align:center}
-#work{padding:0 0 var(--gap);scroll-margin-top:24px}
+#work{padding:0;scroll-margin-top:24px}
 /* the grid: columns and films share the space, and whichever film has its turn takes more of it */
 .mosaic{--g:clamp(6px,.7vw,10px);display:flex;gap:var(--g);height:var(--tallness);margin:0 var(--gut)}
 .col{display:flex;flex-direction:column;gap:var(--g)}
@@ -84,9 +84,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 .reels{position:relative}
-.strip{display:flex;gap:clamp(12px,1.7vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);padding:0 var(--gut);scrollbar-width:none;margin:0;list-style:none}
+.strip{display:flex;gap:clamp(12px,1.7vw,24px);overflow-x:auto;scrollbar-width:none;margin:0;padding:0;list-style:none}
 .strip::-webkit-scrollbar{display:none}
-.strip li{flex:none;width:clamp(190px,20vw,280px);scroll-snap-align:start}
+.strip li{flex:none;width:clamp(190px,20vw,280px)}
 .move{display:flex;justify-content:center;gap:12px;padding-top:20px}
 .move button{width:44px;height:44px;display:grid;place-items:center;color:var(--grey);transition:color .3s}.move button:hover{color:var(--white)}
 .move svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
@@ -98,6 +98,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:12px var(--gu
 footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
 </style>
 <section class="reels" id="reels" aria-label="Vertical reels">
+  <p class="studio mid" id="reels_line">Shorter stories, told with the same care.</p>
   <ul class="strip" id="strip" tabindex="0" aria-label="Reels, scroll sideways"></ul>
   <div class="move"><button id="prev" aria-label="Previous reels"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="next" aria-label="Next reels"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
 </section>
@@ -203,10 +204,42 @@ const mosaic=films=>{
   hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause';syncAll()}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
   build(); narrow.onchange=build; $('work').replaceChildren(wrap,hold)};
 
+// The reels drift sideways for ever: the set is repeated, and the strip slips back one set unnoticed.
+// A swipe, scroll or arrow takes over, then the drift picks up again.
+const strip=$('strip'); let step=()=>{};
+const carousel=reels=>{
+  const n=reels.length; if(!n)return;
+  const copies=Math.max(3,Math.ceil(2600/(n*200))+2), all=[];
+  for(let k=0;k<copies;k++)for(const r of reels){const li=el('li'),t=tile(r,true);
+    if(k){li.setAttribute('aria-hidden','true');t.tabIndex=-1}
+    if(mouse&&!t.live){t.onmouseenter=()=>t.preview(true);t.onmouseleave=()=>t.preview(false)}
+    li.append(t);all.push(li)}
+  strip.replaceChildren(...all);
+  const set=()=>all[n].offsetLeft-all[0].offsetLeft;
+  let pos=set(), push=0, set_=pos, rest=0, down=false, was=0, near=false;
+  strip.scrollLeft=pos;
+  step=d=>{push+=d*Math.max(all[1].offsetLeft-all[0].offsetLeft,strip.clientWidth*.5);if(still){strip.scrollBy({left:push});push=0}};
+  const hands=()=>rest=performance.now()+1600;
+  strip.onpointerdown=()=>{down=true;hands()}; addEventListener('pointerup',()=>{if(down){down=false;hands()}}); addEventListener('pointercancel',()=>{down=false;hands()});
+  strip.addEventListener('touchmove',hands,{passive:true}); strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))hands()},{passive:true});
+  new IntersectionObserver(e=>near=e[e.length-1].isIntersecting).observe(strip);
+  addEventListener('resize',()=>{const w=set();pos=pos/set_*w;set_=w;strip.scrollLeft=pos});
+  const run=t=>{requestAnimationFrame(run); const dt=Math.min(50,t-was);was=t; if(!near)return;
+    const w=set_, at=strip.scrollLeft;
+    if(Math.abs(at-pos)>2){pos=at;if(!push)rest=Math.max(rest,t+400)}
+    const free=!down&&t>rest&&!still;
+    if(push){const m=push*(1-Math.exp(-dt/220));push-=m;if(Math.abs(push)<.5)push=0;pos+=m}
+    else if(free&&!held&&!box.open)pos+=dt*.032;
+    if(!down){if(pos<w*.5)pos+=w;else if(pos>=w*1.5)pos-=w}
+    if(Math.abs(strip.scrollLeft-pos)>=.5||push)strip.scrollLeft=pos};
+  requestAnimationFrame(run)};
+$('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+
 const link=(u)=>/^https:\/\//.test(u||'');
 const draw=c=>{
   const put=(id,v)=>{if(v)$(id).textContent=v};
-  put('headline',c.headline);put('studio',c.studio);put('invite',c.invite);
+  put('headline',c.headline);put('studio',c.studio);put('reels_line',c.reels_line);put('invite',c.invite);
   if(c.email){$('mail').textContent=c.email;$('mail').href='mailto:'+c.email}
   if(c.phone){$('phone').hidden=false;$('phone').textContent=c.phone;$('phone').href='tel:'+c.phone.replace(/[^\d+]/g,'')}
   const reel={title:'Showreel',video:c.showreel,cover:c.showreel_cover}, hv=read(c.showreel);
@@ -215,14 +248,11 @@ const draw=c=>{
 
   mosaic(c.films||[]);
   const reels=c.reels||[]; $('reels').hidden=!reels.length;
-  $('strip').replaceChildren(...reels.map(r=>{const li=el('li');const t=tile(r,true);if(mouse){t.onmouseenter=()=>t.preview(true);t.onmouseleave=()=>t.preview(false)}li.append(t);return li}));
+  carousel(reels);
   $('offer').replaceChildren(...(c.services||[]).map(s=>el('li','',s)));
   $('social').replaceChildren(...[['Instagram',c.instagram],['X',c.x]].filter(s=>link(s[1])).map(([t,u])=>{const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener';return a}));
   };
 
-const step=d=>$('strip').scrollBy({left:d*$('strip').clientWidth*.7,behavior:still?'auto':'smooth'});
-$('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
-$('strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
 $('year').textContent=new Date().getFullYear();
 
 fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(draw).catch(e=>{console.error('content.json could not be read',e);$('work').replaceChildren(el('p','studio','The films could not be loaded. Please refresh the page.'));$('reels').hidden=true});

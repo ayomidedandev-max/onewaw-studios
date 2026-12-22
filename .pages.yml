@@ -34,6 +34,7 @@ content:
                 - { value: wide, label: Wide }
                 - { value: tall, label: Tall }
       - { name: studio, label: Line about the studio, type: string }
+      - { name: reels_line, label: Line above the reels, type: string }
       - name: reels
         label: Vertical reels
         type: object
