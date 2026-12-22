@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <nav class="nav" aria-label="Main"><a href="#top"><b>ONEWAW</b></a><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
   <div class="mid-stage">
     <h1 class="big" id="headline">We tell stories through film.</h1>
-    <button class="play" id="showreel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Play showreel</button>
+    <button class="play" id="showreel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound</button>
   </div>
 </header>
 
@@ -169,7 +169,7 @@ const tile=(item,tall)=>{
     if(!on&&f){const o=f;f=null;o.classList.remove('seen');setTimeout(()=>o.remove(),800)}};
   return b};
 
-// Films take turns to grow. Resting the mouse on one gives it the turn until the mouse leaves.
+// Films take turns to grow, by themselves, whenever the grid is on screen.
 const narrow=matchMedia('(max-width:699px)'); let turn=()=>{}, held=still;
 const mosaic=films=>{
   const wrap=el('div','mosaic'), n=films.length, hold=el('button','hold','Pause');
@@ -179,17 +179,17 @@ const mosaic=films=>{
     wrap.style.setProperty('--tallness',slim?rows*46+'vw':`clamp(${rows*190}px,${rows*21}vw,${rows*330}px)`);
     const cols=wide.slice(0,k).map(w=>{const c=el('div','col');c.base=w;return c});
     const tiles=films.map((f,i)=>{const t=tile(f,f.size==='tall');t.base=f.size==='tall'?1.7:1;cols[i%k].append(t);
-      if(mouse){t.onmouseenter=()=>{over=true;turn(i)};t.onmouseleave=()=>over=false}t.onfocus=()=>{if(t.matches(':focus-visible'))turn(i)};return t});
+      t.onfocus=()=>{if(t.matches(':focus-visible'))turn(i)};return t});
     wrap.replaceChildren(...cols);
     turn=i=>{now=i;last=Date.now();
       for(const c of cols)c.style.flexGrow=c.base+(i>=0&&tiles[i].parentNode===c?(slim?.75:.95):0);
       tiles.forEach((t,j)=>{t.style.flexGrow=t.base+(i===j?(slim?1:1.25):0);t.classList.toggle('on',i===j);t.preview(i===j&&seen?2500:false)})};
     if(!still&&n)turn(0)};
-  let now=0,last=Date.now(),over=false,seen=false;
+  let now=0,last=Date.now(),seen=false;
   // step through the films so each turn lands in a different part of the grid
   const gcd=(a,b)=>b?gcd(b,a%b):a; let hop=Math.min(5,n-1)||1; while(hop>1&&gcd(hop,n)>1)hop--;
-  setInterval(()=>{if(n>1&&!held&&!over&&seen&&!document.hidden&&!box.open&&Date.now()-last>6800)turn((now+hop)%n)},300);
-  new IntersectionObserver(e=>{const was=seen;seen=e[e.length-1].isIntersecting;if(seen!==was&&!still&&n)turn(now)},{threshold:.15}).observe(wrap);
+  setInterval(()=>{if(n>1&&!held&&seen&&!document.hidden&&!box.open&&Date.now()-last>(read(films[now].video)?8500:5600))turn((now+hop)%n)},300);
+  new IntersectionObserver(e=>{const was=seen;seen=e[e.length-1].isIntersecting;if(seen!==was&&!still&&n){turn(now);last-=4600}},{threshold:.15}).observe(wrap);
   hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause'}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
   build(); narrow.onchange=build; $('work').replaceChildren(wrap,hold)};
 
