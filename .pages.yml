@@ -49,7 +49,16 @@ content:
           - { name: video, label: Video link, type: string }
           - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
           - { name: cover, label: Cover image (optional), type: image }
-      - { name: services, label: Services, type: string, list: true }
+      - name: services
+        label: Services
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Service, type: string, required: true }
+          - { name: preview, label: Silent background clip (short MP4), type: file }
       - { name: invite, label: Contact heading, type: string }
       - { name: email, label: Email, type: string }
       - { name: phone, label: Phone, type: string }

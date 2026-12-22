@@ -25,12 +25,12 @@
     { "title": "Reel 07", "video": "https://assets.mixkit.co/videos/50639/50639-720.mp4", "preview": "https://assets.mixkit.co/videos/50639/50639-360.mp4", "cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg", "brand": "Brand 7", "logo": "/images/logos/brand-7.svg" }
   ],
   "services": [
-    "Brand films",
-    "Events",
-    "Documentary",
-    "Music videos",
-    "Corporate",
-    "Post-production"
+    { "name": "Brand films", "preview": "https://assets.mixkit.co/videos/52055/52055-720.mp4" },
+    { "name": "Events", "preview": "https://assets.mixkit.co/videos/4186/4186-720.mp4" },
+    { "name": "Documentary", "preview": "https://assets.mixkit.co/videos/4614/4614-720.mp4" },
+    { "name": "Music videos", "preview": "https://assets.mixkit.co/videos/51283/51283-720.mp4" },
+    { "name": "Corporate", "preview": "https://assets.mixkit.co/videos/241/241-720.mp4" },
+    { "name": "Post-production", "preview": "https://assets.mixkit.co/videos/50639/50639-720.mp4" }
   ],
   "invite": "Let's make something.",
   "email": "hello@onewawstudios.com",
