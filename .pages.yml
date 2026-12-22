@@ -23,6 +23,7 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: category, label: Type of film, type: string }
           - { name: video, label: Video link, type: string, description: Paste a YouTube or Vimeo link }
+          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
           - { name: cover, label: Cover image (optional), type: image }
           - name: size
             label: Shape in the grid
@@ -43,6 +44,7 @@ content:
         fields:
           - { name: title, label: Title, type: string, required: true }
           - { name: video, label: Video link, type: string }
+          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
           - { name: cover, label: Cover image (optional), type: image }
       - { name: services, label: Services, type: string, list: true }
       - { name: invite, label: Contact heading, type: string }

@@ -56,7 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </header>
 
 <style>
-#work{padding:clamp(8px,2.8vw,40px) 0 var(--gap)}
+.studio{padding:var(--gap) var(--gut);text-align:center}
+#work{padding:0 0 var(--gap);scroll-margin-top:24px}
 /* the grid: columns and films share the space, and whichever film has its turn takes more of it */
 .mosaic{--g:clamp(6px,.7vw,10px);display:flex;gap:var(--g);height:var(--tallness);margin:0 var(--gut)}
 .col{display:flex;flex-direction:column;gap:var(--g)}
@@ -78,10 +79,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tile:focus-visible{outline-offset:-4px}.tile:focus-visible .dot{opacity:1;scale:1}
 </style>
 <main id="top">
+<p class="studio mid" id="studio">A cinematic production house in Lagos.</p>
 <section id="work" aria-label="Work"></section>
 
 <style>
-.studio{padding:0 var(--gut) var(--gap);text-align:center}
 .reels{position:relative}
 .strip{display:flex;gap:clamp(12px,1.7vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);padding:0 var(--gut);scrollbar-width:none;margin:0;list-style:none}
 .strip::-webkit-scrollbar{display:none}
@@ -96,7 +97,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 footer{display:flex;justify-content:space-between;gap:20px;padding:12px var(--gut);font-size:13px;color:var(--grey)}
 footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
 </style>
-<p class="studio mid" id="studio">A cinematic production house in Lagos.</p>
 <section class="reels" id="reels" aria-label="Vertical reels">
   <ul class="strip" id="strip" tabindex="0" aria-label="Reels, scroll sideways"></ul>
   <div class="move"><button id="prev" aria-label="Previous reels"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="next" aria-label="Next reels"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
@@ -149,10 +149,19 @@ const cover=(pic,item)=>{
   else if(v?.k==='file'){const e=el('video');e.src=v.src+'#t=1';e.muted=true;e.preload='metadata';e.playsInline=true;e.onloadeddata=()=>pic.classList.add('has');pic.prepend(e)}};
 
 const box=$('player');
+// MP4 clips play silently all the time they are on screen, and rest when they are not
+const clipOf=f=>[f.preview,f.video].map(read).find(v=>v?.k==='file');
+const sync=t=>{
+  if(!(t.seen&&!held&&!box.open&&!document.hidden)){t.clip?.pause();return}
+  if(!t.clip){const c=t.clip=el('video','live');c.muted=c.loop=c.playsInline=true;c.src=t.live.src;c.onplaying=()=>c.classList.add('seen');t.querySelector('.pic').append(c)}
+  t.clip.play().catch(()=>{})};
+const syncAll=()=>document.querySelectorAll('.tile').forEach(t=>t.live&&sync(t));
+const eye=new IntersectionObserver(es=>es.forEach(e=>{e.target.seen=e.isIntersecting;sync(e.target)}),{rootMargin:'100px'});
+document.addEventListener('visibilitychange',syncAll);
 const open=(item,tall)=>{
   const v=read(item.video), s=$('screen'); s.className='screen'+(tall?' tall':''); $('ptitle').textContent=item.title||'';
-  s.replaceChildren(v?frame(v,false,item.title):el('p','soon','This film will be added soon.')); box.showModal()};
-$('close').onclick=()=>box.close(); box.addEventListener('close',()=>{if(!box.open)$('screen').replaceChildren()});
+  s.replaceChildren(v?frame(v,false,item.title):el('p','soon','This film will be added soon.')); box.showModal(); syncAll()};
+$('close').onclick=()=>box.close(); box.addEventListener('close',()=>{if(!box.open)$('screen').replaceChildren();syncAll()});
 
 let n=0;
 const tile=(item,tall)=>{
@@ -162,7 +171,8 @@ const tile=(item,tall)=>{
   if(item.category)cap.append(el('small','',item.category));
   b.append(pic,el('span','fade'),cap,dot); b.setAttribute('aria-label',`Play ${item.title||'film'}${item.category?', '+item.category:''}`);
   b.onclick=()=>open(item,tall); cover(pic,item);
-  // Silent moving preview, faded in once it has loaded
+  const live=clipOf(item); if(live&&!still&&!saver){b.live=live;b.preview=()=>{};eye.observe(b);return b}
+  // YouTube and Vimeo are heavier, so those move only on their turn
   const v=read(item.video); let t,f;
   b.preview=on=>{clearTimeout(t); if(!v||still||saver)return;
     if(on&&!f)t=setTimeout(()=>{f=frame(v,true,item.title);if(v.k==='file'){f.classList.add('live');f.onplaying=()=>f?.classList.add('seen')}else f.onload=()=>setTimeout(()=>f?.classList.add('seen'),700);pic.append(f)},on===true?250:on);
@@ -188,9 +198,9 @@ const mosaic=films=>{
   let now=0,last=Date.now(),seen=false;
   // step through the films so each turn lands in a different part of the grid
   const gcd=(a,b)=>b?gcd(b,a%b):a; let hop=Math.min(5,n-1)||1; while(hop>1&&gcd(hop,n)>1)hop--;
-  setInterval(()=>{if(n>1&&!held&&seen&&!document.hidden&&!box.open&&Date.now()-last>(read(films[now].video)?8500:5600))turn((now+hop)%n)},300);
+  setInterval(()=>{if(n>1&&!held&&seen&&!document.hidden&&!box.open&&Date.now()-last>(read(films[now].video)&&!clipOf(films[now])?8500:5600))turn((now+hop)%n)},300);
   new IntersectionObserver(e=>{const was=seen;seen=e[e.length-1].isIntersecting;if(seen!==was&&!still&&n){turn(now);last-=4600}},{threshold:.15}).observe(wrap);
-  hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause'}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
+  hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause';syncAll()}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
   build(); narrow.onchange=build; $('work').replaceChildren(wrap,hold)};
 
 const link=(u)=>/^https:\/\//.test(u||'');

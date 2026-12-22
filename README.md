@@ -32,4 +32,7 @@ If the cover image is left empty, the video's own thumbnail is used.
 Film shapes: choose **Wide** or **Tall** (9:16) for each film. The grid arranges itself, and
 films take turns to grow. Add or remove as many as you like; six to twelve looks best.
 
+For a film to move in the grid all the time, also add a **Silent grid clip**: a short MP4,
+5 to 15 seconds and under 5 MB. Without one, a YouTube or Vimeo film plays only when it grows.
+
 Unlisted YouTube and Vimeo videos work. Private ones do not, and embedding must be allowed.
