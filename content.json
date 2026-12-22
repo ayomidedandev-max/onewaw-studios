@@ -1,5 +1,6 @@
 {
   "headline": "We tell stories through film.",
+  "headline_sub": "Brand films, events, documentaries and music videos, made with care.",
   "showreel": "https://assets.mixkit.co/videos/50639/50639-720.mp4",
   "showreel_cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg",
   "films": [
@@ -14,7 +15,9 @@
     { "title": "Film 09", "category": "Brand film", "size": "wide", "video": "https://assets.mixkit.co/videos/50641/50641-720.mp4", "preview": "https://assets.mixkit.co/videos/50641/50641-360.mp4", "cover": "https://assets.mixkit.co/videos/50641/50641-thumb-720-0.jpg" }
   ],
   "studio": "A cinematic production house in Lagos.",
+  "studio_sub": "From the first idea to the final colour grade.",
   "reels_line": "Brands we've worked with.",
+  "reels_sub": "A few of the people who trusted us with their story.",
   "reels": [
     { "title": "Reel 01", "video": "https://assets.mixkit.co/videos/51283/51283-720.mp4", "preview": "https://assets.mixkit.co/videos/51283/51283-360.mp4", "cover": "https://assets.mixkit.co/videos/51283/51283-thumb-720-0.jpg", "brand": "Brand 1", "logo": "/images/logos/brand-1.svg" },
     { "title": "Reel 02", "video": "https://assets.mixkit.co/videos/52055/52055-720.mp4", "preview": "https://assets.mixkit.co/videos/52055/52055-360.mp4", "cover": "https://assets.mixkit.co/videos/52055/52055-thumb-720-0.jpg", "brand": "Brand 2", "logo": "/images/logos/brand-2.svg" },
@@ -25,14 +28,16 @@
     { "title": "Reel 07", "video": "https://assets.mixkit.co/videos/50639/50639-720.mp4", "preview": "https://assets.mixkit.co/videos/50639/50639-360.mp4", "cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg", "brand": "Brand 7", "logo": "/images/logos/brand-7.svg" }
   ],
   "services": [
-    { "name": "Brand films", "preview": "https://assets.mixkit.co/videos/52055/52055-720.mp4" },
-    { "name": "Events", "preview": "https://assets.mixkit.co/videos/4186/4186-720.mp4" },
-    { "name": "Documentary", "preview": "https://assets.mixkit.co/videos/4614/4614-720.mp4" },
-    { "name": "Music videos", "preview": "https://assets.mixkit.co/videos/51283/51283-720.mp4" },
-    { "name": "Corporate", "preview": "https://assets.mixkit.co/videos/241/241-720.mp4" },
-    { "name": "Post-production", "preview": "https://assets.mixkit.co/videos/50639/50639-720.mp4" }
+    { "name": "Brand films", "preview": "https://assets.mixkit.co/videos/52055/52055-720.mp4", "line": "Compelling visual stories for your brand." },
+    { "name": "Events", "preview": "https://assets.mixkit.co/videos/4186/4186-720.mp4", "line": "Your important moments, fully documented." },
+    { "name": "Documentary", "preview": "https://assets.mixkit.co/videos/4614/4614-720.mp4", "line": "Long-form storytelling with cinematic depth." },
+    { "name": "Music videos", "preview": "https://assets.mixkit.co/videos/51283/51283-720.mp4", "line": "Creative direction and execution for artists." },
+    { "name": "Corporate", "preview": "https://assets.mixkit.co/videos/241/241-720.mp4", "line": "Polished films for the way you do business." },
+    { "name": "Post-production", "preview": "https://assets.mixkit.co/videos/50639/50639-720.mp4", "line": "Colour grading, editing, sound design and delivery." }
   ],
   "invite": "Let's make something.",
+  "invite_sub": "Have a project in mind? We would love to hear about it.",
+  "end_line": "That's a wrap.",
   "email": "hello@onewawstudios.com",
   "phone": "",
   "instagram": "",
