@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
 .big{font-size:clamp(42px,5.6vw,84px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 .mid{font-size:clamp(32px,3.9vw,58px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
-.sub{font-size:clamp(17px,1.4vw,21px);line-height:1.45;color:#a8a8a8;max-width:40ch;margin-inline:auto;text-wrap:balance}
+.sub{font-size:clamp(15px,1.15vw,18px);line-height:1.45;color:#a8a8a8;max-width:40ch;margin-inline:auto;text-wrap:balance}
 .sub:empty{display:none}
 /* scroll reveal: things rise and fade in as they arrive */
 .rise{opacity:0;transform:translateY(70px)}
@@ -145,8 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .contact a:not(.btn):hover{text-decoration-color:currentColor}
 .contact a[hidden]{display:none}
 .end{padding:0 var(--gut);text-align:center}
-.end p{margin-bottom:clamp(22px,3vw,44px)}
-.end h2{margin-bottom:10px}
+.end h2{margin-bottom:clamp(22px,3vw,44px)}
 /* the logo is a window: footage plays behind it and shows through the letters */
 .window{position:relative;display:block;width:100%;aspect-ratio:516/147;overflow:hidden}
 .window::before{content:"";position:absolute;inset:1px;background:#fff}
@@ -158,6 +157,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .window:focus-visible{outline-offset:8px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:clamp(20px,3vw,40px) var(--gut) 16px;font-size:15px;color:var(--grey)}
 footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
+#social:empty{display:none}
+@media(max-width:699px){footer>:last-child{flex-basis:100%;justify-content:center;margin:14px 0 10px}}
 </style>
 <section class="reels" id="reels" aria-label="Vertical reels">
   <div class="studio glow" data-rise><h2 class="mid" id="reels_line">Brands we've worked with.</h2><p class="sub" id="reels_sub"></p></div>
@@ -167,7 +168,7 @@ footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
 <section class="offer" id="offer" aria-label="Services"><div data-rise><ul id="services"></ul><p class="sub" id="service_line" aria-live="off"></p></div></section>
 <section class="contact glow" id="contact" data-rise><h2 class="big" id="invite">Let's make something.</h2><p class="sub" id="invite_sub"></p><a class="btn main" id="cta" href="mailto:hello@onewawstudios.com">Start a project</a><a id="mail" href="mailto:hello@onewawstudios.com">hello@onewawstudios.com</a><a id="phone" hidden></a></section>
 </main>
-<section class="end" id="end"><div data-rise><h2 class="mid" id="end_line">That's a wrap.</h2><p class="sub" id="takes" aria-live="polite">Tap the logo for another take.</p></div>
+<section class="end" id="end"><div data-rise><h2 class="mid" id="end_line">That's a wrap.</h2></div>
 <button class="window" id="window" aria-label="Onewaw Studios. Play another take" data-rise><img src="logo-window.svg" alt=""></button></section>
 <footer><div><span>© <span id="year">2026</span> Onewaw Studios</span></div><div id="social"></div><div><span id="clock">Lagos, Nigeria</span></div><div><a class="btn small" href="#top"><svg viewBox="0 0 18 18" style="width:16px;fill:none;stroke:currentColor;stroke-width:1.5" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>Take it from the top</a></div></footer></div>
 
@@ -303,12 +304,11 @@ strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft
 
 // The closing logo plays footage inside its letters. Each tap cuts to another take.
 const ending=clips=>{
-  const w=$('window'), note=$('takes'); let take=1,near=false,v;
-  if(!clips.length||still||saver){note.textContent='';w.disabled=true;return}
+  const w=$('window'); let take=1,near=false,v;
+  if(!clips.length||still||saver){w.disabled=true;return}
   const load=()=>{const n=el('video');n.muted=n.loop=n.playsInline=true;n.src=clips[(take+2)%clips.length].src;const old=v;v=n;n.onplaying=()=>old?.remove();w.prepend(n);if(old)w.insertBefore(old,n);n.play().catch(()=>{})};
   new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;if(near)v?v.play().catch(()=>{}):load();else v?.pause()}).observe(w);
-  w.onclick=()=>{take++;w.classList.remove('cut');void w.offsetWidth;w.classList.add('cut');load();
-    note.textContent=take===clips.length?`Take ${take}. That's the one.`:`Take ${take}.`}};
+  w.onclick=()=>{take++;w.classList.remove('cut');void w.offsetWidth;w.classList.add('cut');load()}};
 
 // Services take turns too: each one lights up and brings its own footage behind it
 const offer=list=>{
