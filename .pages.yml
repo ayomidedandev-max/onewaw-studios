@@ -44,6 +44,8 @@ content:
             summary: '{title}'
         fields:
           - { name: title, label: Title, type: string, required: true }
+          - { name: brand, label: Brand name, type: string }
+          - { name: logo, label: Brand logo (transparent PNG or SVG), type: image }
           - { name: video, label: Video link, type: string }
           - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
           - { name: cover, label: Cover image (optional), type: image }

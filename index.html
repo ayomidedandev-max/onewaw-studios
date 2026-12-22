@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23121212'/%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23FFC71A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--yellow:#FFC71A;--black:#0A0A0A;--ink:#121212;--graphite:#262626;--slate:#2E2E2E;--steel:#404040;--grey:#999;--white:#fff;--gut:clamp(20px,2.8vw,40px);--gap:clamp(56px,11vw,160px)}
 *{box-sizing:border-box;min-width:0}
@@ -72,6 +72,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tile .fade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgb(10 10 10/.6));transition:opacity .5s}
 .tile .cap{position:absolute;left:clamp(14px,1.4vw,20px);bottom:clamp(12px,1.3vw,18px);right:14px}
 .tile .cap small{display:block;font-size:13px;color:#b5b5b5}
+/* the client's logo, turned white so every brand sits quietly together */
+.tile .cap.brand{left:0;right:0;bottom:clamp(18px,1.7vw,26px);display:grid;place-items:center;padding:0 16px;font-weight:700;font-size:17px;text-align:center}
+.brand img{display:block;max-width:min(130px,72%);max-height:34px;object-fit:contain;filter:brightness(0) invert(1)}
+.tile:has(.brand) .fade{height:50%;background:linear-gradient(transparent,rgb(10 10 10/.8))}
 .tile .dot{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;opacity:0;scale:.85;transition:opacity .4s,scale .4s}
 .tile .dot svg{width:12px;margin-left:3px;fill:var(--black)}
 .tile .pic{transition:scale 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -84,6 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 .reels{position:relative}
+#reels_line{font-weight:700}
 .strip{display:flex;gap:clamp(12px,1.7vw,24px);overflow-x:auto;scrollbar-width:none;margin:0;padding:0;list-style:none}
 .strip::-webkit-scrollbar{display:none}
 .strip li{flex:none;width:clamp(190px,20vw,280px)}
@@ -98,7 +103,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:12px var(--gu
 footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
 </style>
 <section class="reels" id="reels" aria-label="Vertical reels">
-  <p class="studio mid" id="reels_line">Shorter stories, told with the same care.</p>
+  <h2 class="studio mid" id="reels_line">Brands we've worked with.</h2>
   <ul class="strip" id="strip" tabindex="0" aria-label="Reels, scroll sideways"></ul>
   <div class="move"><button id="prev" aria-label="Previous reels"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="next" aria-label="Next reels"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
 </section>
@@ -170,7 +175,9 @@ const tile=(item,tall)=>{
   pic.style.setProperty('--x',[38,64,50,72,30][n%5]+'%'); n++;
   dot.innerHTML='<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
   if(item.category)cap.append(el('small','',item.category));
-  b.append(pic,el('span','fade'),cap,dot); b.setAttribute('aria-label',`Play ${item.title||'film'}${item.category?', '+item.category:''}`);
+  if(item.brand||item.logo){cap.className='cap brand';cap.textContent=item.brand||'';
+    if(item.logo){const g=el('img');g.alt='';g.onerror=()=>g.replaceWith(item.brand||'');g.src=item.logo;cap.replaceChildren(g)}}
+  b.append(pic,el('span','fade'),cap,dot); b.setAttribute('aria-label',`Play ${item.title||'film'}${item.category?', '+item.category:''}${item.brand?', made with '+item.brand:''}`);
   b.onclick=()=>open(item,tall); cover(pic,item);
   const live=clipOf(item); if(live&&!still&&!saver){b.live=live;b.preview=()=>{};eye.observe(b);return b}
   // YouTube and Vimeo are heavier, so those move only on their turn
@@ -229,7 +236,7 @@ const carousel=reels=>{
     if(Math.abs(at-pos)>2){pos=at;if(!push)rest=Math.max(rest,t+400)}
     const free=!down&&t>rest&&!still;
     if(push){const m=push*(1-Math.exp(-dt/220));push-=m;if(Math.abs(push)<.5)push=0;pos+=m}
-    else if(free&&!held&&!box.open)pos+=dt*.032;
+    else if(free&&!held&&!box.open)pos+=dt*.042;
     if(!down){if(pos<w*.5)pos+=w;else if(pos>=w*1.5)pos-=w}
     if(Math.abs(strip.scrollLeft-pos)>=.5||push)strip.scrollLeft=pos};
   requestAnimationFrame(run)};

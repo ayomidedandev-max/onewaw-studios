@@ -35,4 +35,7 @@ films take turns to grow. Add or remove as many as you like; six to twelve looks
 For a film to move in the grid all the time, also add a **Silent grid clip**: a short MP4,
 5 to 15 seconds and under 5 MB. Without one, a YouTube or Vimeo film plays only when it grows.
 
+Each vertical reel shows the client's logo. Use a **PNG or SVG with a transparent background**;
+the site turns it white. If there is no logo, the brand name is shown instead.
+
 Unlisted YouTube and Vimeo videos work. Private ones do not, and embedding must be allowed.
