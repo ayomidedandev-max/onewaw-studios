@@ -1,0 +1,39 @@
+{
+  "headline": "We tell stories through film.",
+  "showreel": "",
+  "showreel_cover": "",
+  "films": [
+    { "title": "XYZ Co.", "category": "Brand film", "size": "wide", "video": "", "cover": "" },
+    { "title": "Artist", "category": "Music video", "size": "tall", "video": "", "cover": "" },
+    { "title": "Lagos Gala", "category": "Event", "size": "wide", "video": "", "cover": "" },
+    { "title": "Rivers", "category": "Documentary", "size": "wide", "video": "", "cover": "" },
+    { "title": "Corp.", "category": "Corporate film", "size": "wide", "video": "", "cover": "" },
+    { "title": "Journey", "category": "Short film", "size": "tall", "video": "", "cover": "" },
+    { "title": "Film 07", "category": "Event", "size": "tall", "video": "", "cover": "" },
+    { "title": "Film 08", "category": "Music video", "size": "wide", "video": "", "cover": "" },
+    { "title": "Film 09", "category": "Brand film", "size": "wide", "video": "", "cover": "" }
+  ],
+  "studio": "A cinematic production house in Lagos.",
+  "reels": [
+    { "title": "Reel 01", "video": "", "cover": "" },
+    { "title": "Reel 02", "video": "", "cover": "" },
+    { "title": "Reel 03", "video": "", "cover": "" },
+    { "title": "Reel 04", "video": "", "cover": "" },
+    { "title": "Reel 05", "video": "", "cover": "" },
+    { "title": "Reel 06", "video": "", "cover": "" },
+    { "title": "Reel 07", "video": "", "cover": "" }
+  ],
+  "services": [
+    "Brand films",
+    "Events",
+    "Documentary",
+    "Music videos",
+    "Corporate",
+    "Post-production"
+  ],
+  "invite": "Let's make something.",
+  "email": "hello@onewawstudios.com",
+  "phone": "",
+  "instagram": "",
+  "x": ""
+}
