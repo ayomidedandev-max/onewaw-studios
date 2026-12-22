@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .glow::before{--lit:.23;width:92%;height:230%;left:-6%;top:-52%;animation:lightA 14s ease-in-out infinite alternate}
 .glow::after{--lit:.13;width:70%;height:190%;right:-8%;top:-20%;animation:lightB 19s ease-in-out infinite alternate}
 #work,.strip,.move,.offer{position:relative;z-index:1}
+.contact .btn{min-height:56px;padding:0 32px;font-size:19px;margin-top:6px}
 /* the last one stays inside its own section, so it never shows behind the closing logo */
 .contact.glow{overflow:hidden;padding-block:calc(var(--gap)*1.25)}
 .contact.glow::before{--lit:.31;width:110%;height:94%;left:-16%;top:3%}
@@ -44,6 +45,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* the page slides up over the opening film */
 .hero{position:sticky!important;top:0}
 .page{position:relative;z-index:1;background:var(--ink);overflow:clip}
+/* buttons: outlined by default, solid yellow for the main action */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid rgb(255 255 255/.42);border-radius:99px;font-size:17px;line-height:1;color:var(--white);white-space:nowrap;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn svg{width:11px;fill:currentColor;flex:none}
+.btn.main{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.btn.small{min-height:44px;padding:0 19px;font-size:16px}
+.btn.round{width:48px;padding:0}.btn.round svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(hover:hover){.btn:hover{background:var(--white);border-color:var(--white);color:var(--black)}}
+.btn:active{transform:scale(.96)}
 /* a picture: cover image, moving preview, or drifting light while empty */
 .pic{position:absolute;inset:0;overflow:hidden;background:var(--graphite);container-type:size}
 .pic::before{content:"";position:absolute;inset:-35%;background:radial-gradient(closest-side at var(--x,50%) 55%,#4a4a4a,#2e2e2e 55%,transparent);animation:drift 16s ease-in-out infinite alternate}
@@ -61,21 +70,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;display:grid;place-items:center;text-align:center;overflow:hidden}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(rgb(10 10 10/.72),transparent 180px),rgb(10 10 10/.38)}
 .nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut);font-size:15px}
-.nav a{padding:12px 0}.logo{display:block;width:clamp(104px,9vw,128px);height:auto}.nav div{display:flex;gap:28px}
+.nav a:not(.btn){padding:12px 0}.logo{display:block;width:clamp(104px,9vw,128px);height:auto}.nav div{display:flex;gap:28px}
 .mid-stage{position:relative;z-index:1;padding:0 var(--gut);display:grid;justify-items:center;gap:16px}
 .mid-stage h1{max-width:12ch}.mid-stage .sub{color:rgb(255 255 255/.82)}
 @media(min-width:700px){.mid-stage h1{max-width:none}}
-.play{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;font-size:15px}
-.play svg{width:10px;fill:var(--yellow)}
-.nav a,.play,footer a{transition:opacity .3s}.nav a:hover,.play:hover,footer a:hover{opacity:.6}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.hero .btn:not(.main){background:rgb(10 10 10/.28)}
+@media(hover:hover){.hero .btn:not(.main):hover{background:var(--white)}}
+.nav a:not(.btn){transition:opacity .3s}.nav a:not(.btn):hover{opacity:.6}
 </style>
 <header class="hero">
   <div class="pic" id="heroPic"></div><div class="shade"></div>
-  <nav class="nav" aria-label="Main"><a href="#top"><img class="logo" src="logo.svg" width="512" height="142" alt="Onewaw Studios"></a><div><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+  <nav class="nav" aria-label="Main"><a href="#top"><img class="logo" src="logo.svg" width="512" height="142" alt="Onewaw Studios"></a><div><a href="#work">Work</a><a class="btn small" href="#contact">Contact</a></div></nav>
   <div class="mid-stage">
     <h1 class="big" id="headline">We tell stories through film.</h1>
     <p class="sub" id="headline_sub"></p>
-    <button class="play" id="showreel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound</button>
+    <div class="pick"><button class="btn main" id="showreel"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Watch with sound</button><a class="btn" href="#work">See our work</a></div>
   </div>
 </header>
 
@@ -91,7 +101,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .col .cap small{opacity:0;transition:opacity .6s;overflow:hidden;text-overflow:ellipsis}.col .on .cap small{opacity:1}
 @media(max-width:699px){.mosaic .col .cap{font-size:14px;left:9px;right:6px;bottom:8px}.col .cap small{display:none}.col .on .cap small{display:block}}
 .pic iframe,.pic video.live{opacity:0;transition:opacity .8s}.pic .seen{opacity:1!important}
-.hold{display:block;margin:12px auto 0;min-height:44px;padding:0 12px;font-size:15px;color:var(--grey);transition:color .3s}.hold:hover{color:var(--white)}
+.hold{display:flex;width:max-content;margin:24px auto 0}
+.hold::before{content:"";width:10px;height:12px;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.hold.off::before{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.hold[hidden]{display:none}
 .tile{position:relative;display:block;width:100%;overflow:hidden;aspect-ratio:16/9}
 .tile.tall{aspect-ratio:9/16}
 .tile .fade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgb(10 10 10/.6));transition:opacity .5s}
@@ -116,9 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .strip{display:flex;gap:clamp(12px,1.7vw,24px);overflow-x:auto;scrollbar-width:none;margin:0;padding:0;list-style:none}
 .strip::-webkit-scrollbar{display:none}
 .strip li{flex:none;width:clamp(190px,20vw,280px)}
-.move{display:flex;justify-content:center;gap:12px;padding-top:20px}
-.move button{width:44px;height:44px;display:grid;place-items:center;color:var(--grey);transition:color .3s}.move button:hover{color:var(--white)}
-.move svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.move{display:flex;justify-content:center;gap:12px;padding-top:28px}
 .offer{position:relative;margin-top:var(--gap);min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--black)}
 .offer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .offer video.on{opacity:1}
@@ -130,8 +141,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .offer .on button,.offer button:hover{color:#fff}
 .contact{text-align:center;padding:var(--gap) var(--gut);display:grid;justify-items:center;gap:clamp(16px,2vw,28px)}
 .contact h2{font-size:clamp(48px,8.4vw,128px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
-.contact a{color:var(--yellow);font-size:clamp(19px,2vw,28px);min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;text-decoration-thickness:1px;transition:text-decoration-color .3s}
-.contact a:hover{text-decoration-color:currentColor}
+.contact a:not(.btn){color:var(--yellow);font-size:clamp(19px,2vw,28px);min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;text-decoration-thickness:1px;transition:text-decoration-color .3s}
+.contact a:not(.btn):hover{text-decoration-color:currentColor}
 .contact a[hidden]{display:none}
 .end{padding:0 var(--gut);text-align:center}
 .end p{margin-bottom:clamp(22px,3vw,44px)}
@@ -151,28 +162,27 @@ footer>*{min-height:44px;display:flex;align-items:center;gap:24px}
 <section class="reels" id="reels" aria-label="Vertical reels">
   <div class="studio glow" data-rise><h2 class="mid" id="reels_line">Brands we've worked with.</h2><p class="sub" id="reels_sub"></p></div>
   <ul class="strip" data-rise id="strip" tabindex="0" aria-label="Reels, scroll sideways"></ul>
-  <div class="move"><button id="prev" aria-label="Previous reels"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button id="next" aria-label="Next reels"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
+  <div class="move"><button class="btn round" id="prev" aria-label="Previous reels"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button><button class="btn round" id="next" aria-label="Next reels"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button></div>
 </section>
 <section class="offer" id="offer" aria-label="Services"><div data-rise><ul id="services"></ul><p class="sub" id="service_line" aria-live="off"></p></div></section>
-<section class="contact glow" id="contact" data-rise><h2 class="big" id="invite">Let's make something.</h2><p class="sub" id="invite_sub"></p><a id="mail" href="mailto:hello@onewawstudios.com">hello@onewawstudios.com</a><a id="phone" hidden></a></section>
+<section class="contact glow" id="contact" data-rise><h2 class="big" id="invite">Let's make something.</h2><p class="sub" id="invite_sub"></p><a class="btn main" id="cta" href="mailto:hello@onewawstudios.com">Start a project</a><a id="mail" href="mailto:hello@onewawstudios.com">hello@onewawstudios.com</a><a id="phone" hidden></a></section>
 </main>
 <section class="end" id="end"><div data-rise><h2 class="mid" id="end_line">That's a wrap.</h2><p class="sub" id="takes" aria-live="polite">Tap the logo for another take.</p></div>
 <button class="window" id="window" aria-label="Onewaw Studios. Play another take" data-rise><img src="logo-window.svg" alt=""></button></section>
-<footer><div><span>© <span id="year">2026</span> Onewaw Studios</span></div><div id="social"></div><div><span id="clock">Lagos, Nigeria</span></div><div><a href="#top">Take it from the top</a></div></footer></div>
+<footer><div><span>© <span id="year">2026</span> Onewaw Studios</span></div><div id="social"></div><div><span id="clock">Lagos, Nigeria</span></div><div><a class="btn small" href="#top"><svg viewBox="0 0 18 18" style="width:16px;fill:none;stroke:currentColor;stroke-width:1.5" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>Take it from the top</a></div></footer></div>
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--black);color:var(--white)}
 dialog[open]{display:grid;grid-template-rows:64px minmax(0,1fr) 64px;animation:fade .4s}
 @keyframes fade{from{opacity:0}}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:0 var(--gut)}
-.bar button{font-size:15px;min-height:44px;padding:0 4px}
 .stage{display:grid;place-items:center;container-type:size;margin:0 var(--gut)}
 .screen{position:relative;overflow:hidden;width:min(100cqw,177.78cqh);aspect-ratio:16/9;background:var(--graphite)}
 .screen.tall{width:min(100cqw,56.25cqh);aspect-ratio:9/16}
 .screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .soon{position:absolute;inset:0;display:grid;place-items:center;color:#c4c4c4;text-align:center;padding:16px}
 </style>
-<dialog id="player" aria-labelledby="ptitle"><div class="bar"><span id="ptitle"></span><button id="close">Close</button></div><div class="stage"><div class="screen" id="screen"></div></div></dialog>
+<dialog id="player" aria-labelledby="ptitle"><div class="bar"><span id="ptitle"></span><button class="btn small" id="close">Close</button></div><div class="stage"><div class="screen" id="screen"></div></div></dialog>
 
 <script>
 {
@@ -238,7 +248,7 @@ const tile=(item,tall)=>{
 // Films take turns to grow, by themselves, whenever the grid is on screen.
 const narrow=matchMedia('(max-width:699px)'); let turn=()=>{}, held=still;
 const mosaic=films=>{
-  const wrap=el('div','mosaic'), n=films.length, hold=el('button','hold','Pause');
+  const wrap=el('div','mosaic'), n=films.length, hold=el('button','hold btn small','Pause');
   const build=()=>{
     turn(-1);
     const slim=narrow.matches, wide=slim?(n<3?[1,1]:[1,1,1]):n<5?[1.2,1]:[1.35,.85,1.15], k=Math.min(wide.length,n)||1, rows=Math.ceil(n/k);
@@ -256,7 +266,7 @@ const mosaic=films=>{
   const gcd=(a,b)=>b?gcd(b,a%b):a; let hop=Math.min(5,n-1)||1; while(hop>1&&gcd(hop,n)>1)hop--;
   setInterval(()=>{if(n>1&&!held&&seen&&!document.hidden&&!box.open&&Date.now()-last>(read(films[now].video)&&!clipOf(films[now])?8500:5600))turn((now+hop)%n)},300);
   new IntersectionObserver(e=>{const was=seen;seen=e[e.length-1].isIntersecting;if(seen!==was&&!still&&n){turn(now);last-=4600}},{threshold:.15}).observe(wrap);
-  hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause';syncAll()}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
+  hold.onclick=()=>{held=!held;hold.textContent=held?'Resume':'Pause';hold.classList.toggle('off',held);syncAll()}; hold.setAttribute('aria-label','Pause or resume the moving grid'); hold.hidden=still||n<2;
   build(); narrow.onchange=build; $('work').replaceChildren(wrap,hold)};
 
 // The reels drift sideways for ever: the set is repeated, and the strip slips back one set unnoticed.
@@ -322,7 +332,7 @@ const link=(u)=>/^https:\/\//.test(u||'');
 const draw=c=>{
   const put=(id,v)=>{if(v)$(id).textContent=v};
   put('headline',c.headline);for(const k of['headline_sub','studio','studio_sub','reels_line','reels_sub','invite_sub','end_line'])put(k,c[k]);put('invite',c.invite);
-  if(c.email){$('mail').textContent=c.email;$('mail').href='mailto:'+c.email}
+  if(c.email){$('mail').textContent=c.email;$('mail').href=$('cta').href='mailto:'+c.email}
   if(c.phone){$('phone').hidden=false;$('phone').textContent=c.phone;$('phone').href='tel:'+c.phone.replace(/[^\d+]/g,'')}
   const reel={title:'Showreel',video:c.showreel,cover:c.showreel_cover}, hv=read(c.showreel);
   cover($('heroPic'),reel); if(hv&&!still&&!saver)$('heroPic').append(frame(hv,true,'Showreel'));
