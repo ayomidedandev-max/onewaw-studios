@@ -1,27 +1,27 @@
 {
   "headline": "We tell stories through film.",
-  "showreel": "",
-  "showreel_cover": "",
+  "showreel": "https://assets.mixkit.co/videos/50639/50639-720.mp4",
+  "showreel_cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg",
   "films": [
-    { "title": "XYZ Co.", "category": "Brand film", "size": "wide", "video": "", "cover": "" },
-    { "title": "Artist", "category": "Music video", "size": "tall", "video": "", "cover": "" },
-    { "title": "Lagos Gala", "category": "Event", "size": "wide", "video": "", "cover": "" },
-    { "title": "Rivers", "category": "Documentary", "size": "wide", "video": "", "cover": "" },
-    { "title": "Corp.", "category": "Corporate film", "size": "wide", "video": "", "cover": "" },
-    { "title": "Journey", "category": "Short film", "size": "tall", "video": "", "cover": "" },
-    { "title": "Film 07", "category": "Event", "size": "tall", "video": "", "cover": "" },
-    { "title": "Film 08", "category": "Music video", "size": "wide", "video": "", "cover": "" },
-    { "title": "Film 09", "category": "Brand film", "size": "wide", "video": "", "cover": "" }
+    { "title": "XYZ Co.", "category": "Brand film", "size": "wide", "video": "https://assets.mixkit.co/videos/50641/50641-720.mp4", "cover": "https://assets.mixkit.co/videos/50641/50641-thumb-720-0.jpg" },
+    { "title": "Artist", "category": "Music video", "size": "tall", "video": "https://assets.mixkit.co/videos/51283/51283-720.mp4", "cover": "https://assets.mixkit.co/videos/51283/51283-thumb-720-0.jpg" },
+    { "title": "Lagos Gala", "category": "Event", "size": "wide", "video": "https://assets.mixkit.co/videos/4614/4614-720.mp4", "cover": "https://assets.mixkit.co/videos/4614/4614-thumb-720-0.jpg" },
+    { "title": "Rivers", "category": "Documentary", "size": "wide", "video": "https://assets.mixkit.co/videos/4188/4188-720.mp4", "cover": "https://assets.mixkit.co/videos/4188/4188-thumb-720-0.jpg" },
+    { "title": "Corp.", "category": "Corporate film", "size": "wide", "video": "https://assets.mixkit.co/videos/241/241-720.mp4", "cover": "https://assets.mixkit.co/videos/241/241-thumb-720-0.jpg" },
+    { "title": "Journey", "category": "Short film", "size": "tall", "video": "https://assets.mixkit.co/videos/52055/52055-720.mp4", "cover": "https://assets.mixkit.co/videos/52055/52055-thumb-720-0.jpg" },
+    { "title": "Film 07", "category": "Event", "size": "tall", "video": "https://assets.mixkit.co/videos/4186/4186-720.mp4", "cover": "https://assets.mixkit.co/videos/4186/4186-thumb-720-0.jpg" },
+    { "title": "Film 08", "category": "Music video", "size": "wide", "video": "https://assets.mixkit.co/videos/50639/50639-720.mp4", "cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg" },
+    { "title": "Film 09", "category": "Brand film", "size": "wide", "video": "https://assets.mixkit.co/videos/50641/50641-720.mp4", "cover": "https://assets.mixkit.co/videos/50641/50641-thumb-720-0.jpg" }
   ],
   "studio": "A cinematic production house in Lagos.",
   "reels": [
-    { "title": "Reel 01", "video": "", "cover": "" },
-    { "title": "Reel 02", "video": "", "cover": "" },
-    { "title": "Reel 03", "video": "", "cover": "" },
-    { "title": "Reel 04", "video": "", "cover": "" },
-    { "title": "Reel 05", "video": "", "cover": "" },
-    { "title": "Reel 06", "video": "", "cover": "" },
-    { "title": "Reel 07", "video": "", "cover": "" }
+    { "title": "Reel 01", "video": "https://assets.mixkit.co/videos/51283/51283-720.mp4", "cover": "https://assets.mixkit.co/videos/51283/51283-thumb-720-0.jpg" },
+    { "title": "Reel 02", "video": "https://assets.mixkit.co/videos/52055/52055-720.mp4", "cover": "https://assets.mixkit.co/videos/52055/52055-thumb-720-0.jpg" },
+    { "title": "Reel 03", "video": "https://assets.mixkit.co/videos/4186/4186-720.mp4", "cover": "https://assets.mixkit.co/videos/4186/4186-thumb-720-0.jpg" },
+    { "title": "Reel 04", "video": "https://assets.mixkit.co/videos/50641/50641-720.mp4", "cover": "https://assets.mixkit.co/videos/50641/50641-thumb-720-0.jpg" },
+    { "title": "Reel 05", "video": "https://assets.mixkit.co/videos/4188/4188-720.mp4", "cover": "https://assets.mixkit.co/videos/4188/4188-thumb-720-0.jpg" },
+    { "title": "Reel 06", "video": "https://assets.mixkit.co/videos/4614/4614-720.mp4", "cover": "https://assets.mixkit.co/videos/4614/4614-thumb-720-0.jpg" },
+    { "title": "Reel 07", "video": "https://assets.mixkit.co/videos/50639/50639-720.mp4", "cover": "https://assets.mixkit.co/videos/50639/50639-thumb-720-0.jpg" }
   ],
   "services": [
     "Brand films",
