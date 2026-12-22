@@ -3,7 +3,8 @@
 - `index.html`: the website
 - `content.json`: every video, title and line of text on it
 - `.pages.yml`: the edit form your client sees in Pages CMS
-- `images/`: cover images uploaded through the editor
+- `images/`: cover images, with brand logos in `images/logos/`
+- `clips/`: short silent MP4 clips
 
 ## Put it online (once)
 

@@ -1,6 +1,22 @@
 media:
-  input: images
-  output: /images
+  - name: covers
+    label: Cover images
+    input: images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 3MB
+  - name: logos
+    label: Brand logos
+    input: images/logos
+    output: /images/logos
+    extensions: [svg, png, webp]
+    maxsize: 1MB
+  - name: clips
+    label: Silent clips
+    input: clips
+    output: /clips
+    extensions: [mp4]
+    maxsize: 5MB
 
 content:
   - name: website
@@ -11,8 +27,8 @@ content:
     fields:
       - { name: headline, label: Headline, type: string }
       - { name: headline_sub, label: Supporting text under the headline, type: string }
-      - { name: showreel, label: Showreel link, type: string, description: Paste a YouTube or Vimeo link }
-      - { name: showreel_cover, label: Showreel cover image, type: image }
+      - { name: showreel, label: Showreel link (opening video), type: string, description: 'YouTube or Vimeo link, or a clip path such as /clips/opening.mp4' }
+      - { name: showreel_cover, label: Showreel cover image, type: image, options: { media: covers } }
       - name: films
         label: Films
         type: object
@@ -24,8 +40,8 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: category, label: Type of film, type: string }
           - { name: video, label: Video link, type: string, description: Paste a YouTube or Vimeo link }
-          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
-          - { name: cover, label: Cover image (optional), type: image }
+          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 'MP4, 5 to 15 seconds, under 5 MB. Plays by itself without sound', options: { media: clips } }
+          - { name: cover, label: Cover image (optional), type: image, options: { media: covers } }
           - name: size
             label: Shape in the grid
             type: select
@@ -39,19 +55,19 @@ content:
       - { name: reels_line, label: Line above the reels, type: string }
       - { name: reels_sub, label: Supporting text under the brands line, type: string }
       - name: reels
-        label: Vertical reels
+        label: Brand videos (carousel)
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: '{title}'
+            summary: '{brand}'
         fields:
           - { name: title, label: Title, type: string, required: true }
           - { name: brand, label: Brand name, type: string }
-          - { name: logo, label: Brand logo (transparent PNG or SVG), type: image }
+          - { name: logo, label: Brand logo (PNG or SVG with a see-through background), type: image, options: { media: logos } }
           - { name: video, label: Video link, type: string }
-          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 5 to 15 seconds and under 5 MB. Plays by itself in the grid }
-          - { name: cover, label: Cover image (optional), type: image }
+          - { name: preview, label: Silent grid clip (short MP4), type: file, description: 'MP4, 5 to 15 seconds, under 5 MB. Plays by itself without sound', options: { media: clips } }
+          - { name: cover, label: Cover image (optional), type: image, options: { media: covers } }
       - name: services
         label: Services
         type: object
@@ -62,7 +78,7 @@ content:
         fields:
           - { name: name, label: Service, type: string, required: true }
           - { name: line, label: Supporting text, type: string }
-          - { name: preview, label: Silent background clip (short MP4), type: file }
+          - { name: preview, label: Silent background clip (short MP4), type: file, description: 'MP4, 5 to 15 seconds, under 5 MB. Plays by itself without sound', options: { media: clips } }
       - { name: invite, label: Contact heading, type: string }
       - { name: invite_sub, label: Supporting text under the contact heading, type: string }
       - { name: end_line, label: Closing line, type: string }
