@@ -125,8 +125,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .end p{margin-bottom:clamp(22px,3vw,44px)}
 .end h2{margin-bottom:10px}
 /* the logo is a window: footage plays behind it and shows through the letters */
-.window{position:relative;display:block;width:100%;aspect-ratio:516/147;overflow:hidden;background:#fff;clip-path:inset(1.2px)}
-.window video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.74}
+.window{position:relative;display:block;width:100%;aspect-ratio:516/147;overflow:hidden}
+.window::before{content:"";position:absolute;inset:1px;background:#fff}
+.window video{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:cover;opacity:.74}
 .window img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none}
 .window::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:0}
 .window.cut::after{animation:cut .42s steps(1)}
